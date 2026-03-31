@@ -10,13 +10,16 @@ class DocumentProcessor():
         self.embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
         self.vector_store = None
         self.loader = Loader()
-    def process_documents(self, documents):
-        return self.loader.load_pdf(documents)
+    def process_documents(self, file_path):
+        if file_path.endswith(".pdf"):
+             return self.loader.load_pdf(file_path)
+        else:
+            raise ValueError("Unsupported file type")
+
+       
     def add_to_vector_store(self, documents):
-        # Code to add documents to vector store
         self.vector_store = FAISS.from_documents(documents, self.embedding_model)
     def retrieve(self, query):
-        # Code to retrieve relevant documents based on query
         if self.vector_store:
             return self.vector_store.similarity_search(query, k=5)
         return []
