@@ -1,7 +1,7 @@
 from langchain_community.document_loaders import PyPdfLoader
 from langchain_core.embeddings import OpenAIEmbeddings
 from langchain_core.vectorstores import FAISS
-from langchain_core.text_splitter import RecursiveCharacterTextSplitter
+from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 
 class DocumentProcessor():
@@ -11,11 +11,13 @@ class DocumentProcessor():
         self.embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
         self.vector_store = None
         self.loader = Loader()
+
     def load_documents(self, file_path):
         if file_path.endswith(".pdf"):
              return self.loader.load_pdf(file_path)
         else:
             raise ValueError("Unsupported file type")
+        
     def process_documents(self, file_path):
         # load documents
         documents = self.load_documents(file_path)
@@ -25,11 +27,16 @@ class DocumentProcessor():
         self.add_to_vector_store(chunks)
 
     def add_to_vector_store(self, documents):
-        self.vector_store = FAISS.from_documents(documents, self.embedding_model)
-    def retrieve(self, query):
+        if self.vector_store is None:
+            self.vector_store = FAISS.from_documents(documents, self.embedding_model)
+        else:
+            self.vector_store.add_documents(documents)
+
+    def retrieve(self, query, k=5):
         if self.vector_store:
-            return self.vector_store.similarity_search(query, k=5)
+            return self.vector_store.similarity_search(query, k)
         return []
+    
     def clear_vector_store(self):
         self.vector_store = None
 
