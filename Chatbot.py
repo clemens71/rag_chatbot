@@ -1,39 +1,27 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.prompts import HumanMessagePromptTemplate
 from langchain_core.prompts import SystemMessagePromptTemplate
-from langchain.community.loader import PyPdfLoader
-import os
+from langchain_anthropic import ChatAnthropic
+from langchain.messages import HumanMessage, AIMessage, SystemMessage
 
-class loader():
-    def load_pdf(self, file_path: str):
-        documents = PyPdfLoader(file_path).load()
-        return documents
-    
-class retriever():
-    def __init__(self):
-        self.vecotor_store = None
-    def add_to_vector_store(self, documents):
-        # Code to add documents to vector store
-        pass
-    def retrieve(self, query):
-        # Code to retrieve relevant documents based on query
-        pass
-    def clear_vector_store(self):
-        # Code to clear the vector store
-        pass
-
-class chatbot():
+class Chatbot():
     def __init__(self):
         self.chat_history = []
+        self.chat_model = ChatAnthropic(model="claude-3-opus-20241204")
+        self.system_message = "You are a helpful assistant."
         self.prompt_template = ChatPromptTemplate.from_messages([
-            SystemMessagePromptTemplate.from_template("You are a helpful assistant."),
-            HumanMessagePromptTemplate.from_template("{input}")
+            SystemMessagePromptTemplate.from_template(self.system_message),
+            HumanMessagePromptTemplate.from_template("Context: {context}\n\nUser Input: {user_input}")
         ])
-    def generate_response(self, user_input):
+
+    def generate_response(self, user_input, context = ""):
         # Code to generate response based on user input and chat history
-        pass
-    def add_to_chat_history(self, user_input, response):
-        self.chat_history.append({"user": user_input, "assistant": response})
+        message = self.prompt_template.format_messages(context=context, user_input=user_input)
+        response = self.chat_model.invoke(message)
+        self.chat_history.append(HumanMessage(content=user_input))
+        self.chat_history.append(AIMessage(content=response.content))
+        return response.content
+    
     def clear_chat_history(self):
         self.chat_history = []
 
