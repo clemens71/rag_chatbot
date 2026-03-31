@@ -1,7 +1,7 @@
-from langchain_community.document_loaders import PyPdfLoader
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.embeddings import OpenAIEmbeddings
 from langchain_core.vectorstores import FAISS
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 class DocumentProcessor():
