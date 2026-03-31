@@ -2,6 +2,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.prompts import HumanMessagePromptTemplate
 from langchain_core.prompts import SystemMessagePromptTemplate
 from langchain.community.loader import PyPdfLoader
+import os
 
 class loader():
     def load_pdf(self, file_path: str):
@@ -9,7 +10,7 @@ class loader():
         return documents
     
 class retriever():
-    def__init__(self):
+    def __init__(self):
         self.vecotor_store = None
     def add_to_vector_store(self, documents):
         # Code to add documents to vector store
