@@ -15,7 +15,7 @@ class RAGChatbot():
             content = doc.page_content
             context += f"Source: {source}\n{content}\n\n"
         response = self.chatbot.generate_response(user_input, context)
-        return response.content
+        return response
     
     def upload_document(self, file_path):
         self.document_processor.process_document(file_path)
