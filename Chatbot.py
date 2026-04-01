@@ -2,12 +2,15 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.prompts import HumanMessagePromptTemplate
 from langchain_core.prompts import SystemMessagePromptTemplate
 from langchain_anthropic import ChatAnthropic
-from langchain.messages import HumanMessage, AIMessage, SystemMessage
+from langchain.messages import HumanMessage, AIMessage
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 class Chatbot():
     def __init__(self):
         self.chat_history = []
-        self.chat_model = ChatAnthropic(model="claude-3-opus-20241204")
+        self.chat_model = ChatAnthropic(model="claude-haiku-4-5-20251001")
         self.system_message = "You are a helpful assistant."
         self.prompt_template = ChatPromptTemplate.from_messages([
             SystemMessagePromptTemplate.from_template(self.system_message),
