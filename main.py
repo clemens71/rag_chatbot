@@ -1,5 +1,6 @@
 from RAGChatbot import RAGChatbot
 
+
 chatbot = RAGChatbot()
 chatbot.upload_document("example.pdf")
 
