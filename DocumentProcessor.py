@@ -1,14 +1,18 @@
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_core.embeddings import OpenAIEmbeddings
-from langchain_core.vectorstores import FAISS
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_community.vectorstores import FAISS
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
+from dotenv import load_dotenv
+load_dotenv()
 
 class DocumentProcessor():
     def __init__(self):
         self.chunk_size = 1000
         self.overlap = 200
-        self.embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+        self.embedding_model = GoogleGenerativeAIEmbeddings(
+            model="gemini-embedding-2-preview",
+            output_dimensionality=768
+            )
         self.vector_store = None
         self.loader = Loader()
 
@@ -18,7 +22,7 @@ class DocumentProcessor():
         else:
             raise ValueError("Unsupported file type")
         
-    def process_documents(self, file_path):
+    def process_document(self, file_path):
         # load documents
         documents = self.load_documents(file_path)
         #split documents into chunks
@@ -32,7 +36,7 @@ class DocumentProcessor():
         else:
             self.vector_store.add_documents(documents)
 
-    def retrieve(self, query, k=5):
+    def retrieve_relevant_documents(self, query, k=5):
         if self.vector_store:
             return self.vector_store.similarity_search(query, k)
         return []
@@ -43,7 +47,7 @@ class DocumentProcessor():
 
 class Loader():
     def load_pdf(self, file_path: str):
-        documents = PyPdfLoader(file_path).load()
+        documents = PyPDFLoader(file_path).load()
         return documents
     
 
