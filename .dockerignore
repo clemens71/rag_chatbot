@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+Clemens_Gronbach_Final.pdf
+RAG_env/
+.git/
